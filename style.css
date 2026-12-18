@@ -1,0 +1,496 @@
+/* ==================== 快捷删除消息 - 样式 ==================== */
+/* 固定深色背景，确保任何主题下文字清晰可读 */
+
+/* ---------- 遮罩层 ---------- */
+.qd-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 99999;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 6vh;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
+    animation: qd-fade-in 0.2s ease;
+}
+
+.qd-overlay.hidden {
+    display: none;
+}
+
+@keyframes qd-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes qd-slide-down {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- 面板主体 ---------- */
+.qd-panel {
+    width: 90%;
+    max-width: 640px;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    background: #1a1a2e;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+    animation: qd-slide-down 0.25s ease;
+}
+
+/* ---------- 面板头部 ---------- */
+.qd-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.qd-panel-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #e8e8e8;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.qd-panel-header h3 i {
+    color: #ff6b6b;
+}
+
+.qd-close {
+    background: none;
+    border: none;
+    color: #e8e8e8;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    opacity: 0.6;
+}
+
+.qd-close:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- 快捷操作区 ---------- */
+.qd-quick-actions {
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(0, 0, 0, 0.15);
+}
+
+.qd-action-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.qd-action-row label {
+    font-size: 13px;
+    color: #ccc;
+    white-space: nowrap;
+}
+
+.qd-input-num {
+    width: 60px;
+    padding: 5px 8px;
+    font-size: 14px;
+    color: #e8e8e8;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    outline: none;
+    text-align: center;
+}
+
+.qd-input-num:focus {
+    border-color: #ff6b6b;
+}
+
+.qd-action-btns {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.qd-action-btns:last-child {
+    margin-bottom: 0;
+}
+
+/* ---------- 按钮 ---------- */
+.qd-btn {
+    padding: 6px 14px;
+    font-size: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    background: rgba(0, 0, 0, 0.3);
+    color: #e8e8e8;
+    white-space: nowrap;
+}
+
+.qd-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.qd-btn:active {
+    transform: scale(0.97);
+}
+
+.qd-btn-danger {
+    background: rgba(220, 53, 69, 0.3);
+    border-color: rgba(220, 53, 69, 0.5);
+    color: #ff9999;
+}
+
+.qd-btn-danger:hover {
+    background: rgba(220, 53, 69, 0.5);
+}
+
+.qd-btn-quick {
+    background: rgba(255, 165, 0, 0.15);
+    border-color: rgba(255, 165, 0, 0.3);
+    color: #ffb84d;
+    font-size: 12px;
+    padding: 5px 10px;
+}
+
+.qd-btn-quick:hover {
+    background: rgba(255, 165, 0, 0.3);
+}
+
+.qd-btn-warn {
+    background: rgba(220, 53, 69, 0.15);
+    border-color: rgba(220, 53, 69, 0.3);
+    color: #ff8888;
+    font-size: 12px;
+    padding: 5px 10px;
+}
+
+.qd-btn-warn:hover {
+    background: rgba(220, 53, 69, 0.3);
+}
+
+/* ---------- 列表头部 ---------- */
+.qd-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.qd-info {
+    font-size: 13px;
+    color: #aaa;
+}
+
+.qd-hint {
+    font-size: 11px;
+    color: #666;
+}
+
+/* ---------- 消息列表 ---------- */
+.qd-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 12px;
+    min-height: 100px;
+    max-height: calc(85vh - 280px);
+}
+
+.qd-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.qd-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.qd-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 3px;
+}
+
+.qd-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- 空状态 ---------- */
+.qd-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    color: #888;
+    text-align: center;
+}
+
+.qd-empty i {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.qd-empty p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* ---------- 消息列表项 ---------- */
+.qd-msg-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 12px;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    border-left: 3px solid transparent;
+    background: rgba(255, 255, 255, 0.06);
+    transition: background 0.15s ease;
+}
+
+.qd-msg-item:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.qd-msg-item.is-user {
+    border-left-color: rgba(100, 180, 255, 0.5);
+}
+
+.qd-msg-item.is-ai {
+    border-left-color: rgba(180, 130, 255, 0.5);
+}
+
+.qd-msg-item.is-system {
+    border-left-color: rgba(255, 200, 100, 0.5);
+}
+
+/* 消息内容区域 */
+.qd-msg-item > div:first-child {
+    flex: 1;
+    min-width: 0;
+}
+
+.qd-msg-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+    font-size: 12px;
+}
+
+.qd-msg-name {
+    font-weight: 600;
+    color: #ddd;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.qd-msg-name i {
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+.qd-msg-type {
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #bbb;
+}
+
+.qd-msg-pos {
+    margin-left: auto;
+    font-size: 11px;
+    color: #888;
+    font-family: monospace;
+}
+
+.qd-msg-preview {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #ccc;
+    opacity: 0.85;
+    word-break: break-word;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+/* 单条删除按钮 */
+.qd-msg-delete-btn {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(220, 53, 69, 0.3);
+    border-radius: 6px;
+    background: rgba(220, 53, 69, 0.1);
+    color: #ff6b6b;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.15s ease;
+}
+
+.qd-msg-delete-btn:hover {
+    background: rgba(220, 53, 69, 0.3);
+    border-color: rgba(220, 53, 69, 0.6);
+}
+
+.qd-msg-delete-btn:active {
+    transform: scale(0.9);
+}
+
+/* ---------- 底部 ---------- */
+.qd-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 11px;
+    color: #666;
+}
+
+.qd-footer kbd {
+    display: inline-block;
+    padding: 1px 5px;
+    font-size: 10px;
+    font-family: monospace;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 3px;
+    color: #aaa;
+}
+
+/* ---------- 确认对话框 ---------- */
+.qd-confirm-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    animation: qd-fade-in 0.15s ease;
+}
+
+.qd-confirm-dialog {
+    width: 80%;
+    max-width: 360px;
+    background: #1a1a2e;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+    animation: qd-slide-down 0.2s ease;
+}
+
+.qd-confirm-text {
+    padding: 20px 18px;
+    font-size: 15px;
+    color: #e8e8e8;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.qd-confirm-btns {
+    display: flex;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.qd-confirm-btns button {
+    flex: 1;
+    padding: 12px;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.qd-confirm-no {
+    background: rgba(255, 255, 255, 0.05);
+    color: #aaa;
+}
+
+.qd-confirm-no:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.qd-confirm-yes {
+    background: rgba(220, 53, 69, 0.3);
+    color: #ff9999;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.qd-confirm-yes:hover {
+    background: rgba(220, 53, 69, 0.5);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 600px) {
+    .qd-panel {
+        width: 95%;
+        max-width: none;
+        max-height: 88vh;
+        padding-top: 4vh;
+    }
+
+    .qd-action-row {
+        gap: 4px;
+    }
+
+    .qd-input-num {
+        width: 50px;
+    }
+
+    .qd-btn {
+        font-size: 12px;
+        padding: 5px 10px;
+    }
+
+    .qd-btn-quick, .qd-btn-warn {
+        font-size: 11px;
+        padding: 5px 8px;
+    }
+
+    .qd-msg-preview {
+        font-size: 12px;
+        -webkit-line-clamp: 1;
+    }
+
+    .qd-footer {
+        font-size: 10px;
+        gap: 8px;
+    }
+
+    .qd-footer span:last-child {
+        display: none;
+    }
+}
